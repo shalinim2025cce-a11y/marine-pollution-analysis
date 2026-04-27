@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marine Pollution Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Marine Pollution Data</h1>
+
+<table border="1">
+    <tr>
+        {% for key in data[0].keys() %}
+        <th>{{ key }}</th>
+        {% endfor %}
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        {% for value in row.values() %}
+        <td>{{ value }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+    <h2>Pollution by Ocean</h2>
+<canvas id="oceanChart"></canvas>
+
+<h2>Density Distribution</h2>
+<canvas id="densityChart"></canvas>
+</table>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+    const data = {{ data | tojson }};
+    console.log("DATA:", data);  // debug
+
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
